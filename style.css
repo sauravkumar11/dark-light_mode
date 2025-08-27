@@ -1,0 +1,132 @@
+body {
+    transition: background-color 0.5s, color 0.5s;
+    font-family: "JetBrains Mono", monospace;
+    font-optical-sizing: auto;
+}
+
+.dark-mode {
+    background-color: #121212;
+    color: #ffffff;
+}
+
+.light-mode {
+    background-color: #f0f0f0;
+    color: #121212;
+}
+
+.container {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.theme-switch-container {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    justify-content: space-around;
+    padding: 0 20px;
+    max-width: 30%;
+    box-sizing: border-box;
+    margin: auto;
+    align-self: last baseline;
+}
+
+.theme-switch {
+    position: relative;
+    display: inline-block;
+    width: 120px;
+    height: 50px;
+}
+
+.light {
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+}
+
+.dark {
+    display: flex;
+    align-items: center;
+    padding-left:20px ;
+}
+
+.theme-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: black;
+    transition: 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    width: 120px;
+    height: 50px;
+    border-radius: 30px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 2px;
+    background-color: white;
+    border-radius: 50%;
+    padding: 10px;
+    transition: 0.4s;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+input:checked + .slider {
+    background-color: rgb(255, 255, 255);
+}
+
+input:checked + .slider:before {
+    transform: translateX(87px);
+    background-color: black;
+}
+
+.slider .sun {
+    color: #f39c12;
+    font-size: 25px;
+    padding-left: 0px;
+    text-shadow: 0 0 5px rgb(255, 204, 0);
+}
+
+.slider .moon {
+    color: #ffffff;
+    font-size: 25px;
+    padding-right: 0px;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+/* Responsive styles */
+@media (max-width: 600px) {
+    .theme-switch-container {
+        flex-direction: column;
+        max-width: 100%;
+        margin-top: 30%;
+    }
+    .light, .dark {
+        padding: 10px 0;
+        padding-left: 20px;
+    }
+    .theme-switch {
+        margin: 10px 0;
+    }
+    h2{
+        padding-top: 10%;
+    }
+}
